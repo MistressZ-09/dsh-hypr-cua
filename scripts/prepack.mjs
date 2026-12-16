@@ -10,7 +10,8 @@ const failures = []
 const fail = (msg) => failures.push(msg)
 
 // ① 构建产物存在（lib 在 .gitignore 中，clone 后必须先 build）。
-for (const f of ['lib/index.js', 'lib/backend.js', 'lib/channel.js']) {
+// 含编译后的 helper 入口与 bridge.py（helper 以 lib/helper 编译产物随包）。
+for (const f of ['lib/index.js', 'lib/backend.js', 'lib/channel.js', 'lib/helper/main.js', 'lib/helper/atspi/bridge.py']) {
   if (!existsSync(join(root, f))) fail(`missing ${f} — run \`pnpm build\` first`)
 }
 

@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.1.1] - 2026-12-16
+
+### Fixed
+
+- 修复 npm 安装态下 helper 无法启动：Node 禁止对 `node_modules/**` 内 `.ts` 做
+  type-stripping（`ERR_UNSUPPORTED_NODE_MODULES_TYPE_STRIPPING`），0.1.0 以
+  `src/helper/main.ts` 源码随包导致真实安装后 spawn 失败。helper 改为随包编译产物
+  `lib/helper/**.js`（`tsconfig.helper.json` 编译 + `scripts/copy-helper-assets.mjs`
+  复制 `bridge.py` 到 `lib/helper/atspi/`），`backend.helperPath` 优先解析
+  `lib/helper/main.js`、源码态回退 `src/helper/main.ts`；包内不再携带任何 `src/` 源码。
+
 ## [0.1.0] - 2026-12-16
 
 初始发布。

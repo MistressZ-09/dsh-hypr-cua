@@ -73,11 +73,18 @@ export interface HyprBackendOptions {
 }
 
 export function createBackend(options?: HyprBackendOptions): CuaBackend {
-  // lib/backend.js → 包根 → src/helper/main.ts。helper 树不构建，
-  // 以 node type-stripping 直跑；link 安装下 import.meta 按 realpath 解析落回仓库。
-  const helperScript = resolve(import.meta.dirname, '..', 'src', 'helper', 'main.ts')
-  if (!existsSync(helperScript)) {
-    throw new Error(`dsh-hypr-cua helper entry not found: ${helperScript}`)
+  // helper 入口候选（import.meta.dirname → 上一级即包根；lib/backend.js 与
+  // src/backend.ts 两种运行位置得到同一包根）：npm 安装态包内只有
+  // lib/helper/main.js（编译产物，Node 禁止 node_modules 内 .ts type-stripping，
+  // 不能发源码）；dev/源码态回退 src/helper/main.ts（repo 内 type-stripping 可用）。
+  const pkgRoot = resolve(import.meta.dirname, '..')
+  const helperCandidates = [
+    resolve(pkgRoot, 'lib', 'helper', 'main.js'),
+    resolve(pkgRoot, 'src', 'helper', 'main.ts'),
+  ]
+  const helperScript = helperCandidates.find((candidate) => existsSync(candidate))
+  if (!helperScript) {
+    throw new Error(`dsh-hypr-cua helper entry not found: ${helperCandidates.join(', ')}`)
   }
   const occlusionMode = options?.occlusionMode ?? 'report'
   const wtypeFallback = options?.wtypeFallback ?? false

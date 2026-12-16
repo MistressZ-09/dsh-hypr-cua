@@ -44,22 +44,23 @@ const set = new Set(files)
 const failures = []
 const fail = (msg) => failures.push(msg)
 
-// 必须包含（根文件 + lib js/d.ts + locale + icon + helper 入口/桥 + 抽查 helper 源码）。
+// 必须包含（根文件 + lib js/d.ts + locale + icon + 编译后的 helper js/bridge.py）。
+// helper 以编译产物随包：Node 禁止 node_modules 内 .ts type-stripping，源码不能进包。
 const required = [
   'package.json', 'README.md', 'LICENSE', 'CHANGELOG.md',
   'cordis.patch.yml', 'icon.svg',
   'lib/index.js', 'lib/backend.js', 'lib/channel.js',
   'lib/index.d.ts', 'lib/backend.d.ts', 'lib/channel.d.ts',
   'locale/en.json',
-  'src/helper/main.ts', 'src/helper/dispatch.ts', 'src/helper/responses.ts',
-  'src/helper/atspi/bridge.py', 'src/helper/atspi/client.ts', 'src/helper/atspi/tree.ts', 'src/helper/atspi/match.ts',
-  'src/helper/sources/desktop.ts', 'src/helper/sources/grim.ts',
-  'src/helper/core/errors.ts', 'src/helper/input/input.ts',
+  'lib/helper/main.js', 'lib/helper/dispatch.js', 'lib/helper/responses.js',
+  'lib/helper/atspi/bridge.py', 'lib/helper/atspi/client.js', 'lib/helper/atspi/tree.js', 'lib/helper/atspi/match.js',
+  'lib/helper/sources/desktop.js', 'lib/helper/sources/grim.js',
+  'lib/helper/core/errors.js', 'lib/helper/input/input.js',
 ]
 for (const f of required) if (!set.has(f)) fail(`missing from tarball: ${f}`)
 
-// 必须排除：docs/、test/、tests/、node_modules/、__pycache__、*.pyc、tsconfig*.json、*.tgz；
-// src 中除 helper 外不得进包（index/backend/channel 已有 lib 编译产物）。
+// 必须排除：docs/、test/、tests/、node_modules/、__pycache__、*.pyc、tsconfig*.json、*.tgz、
+// 任何 src/ 源码（helper 与顶层模块均已有 lib 编译产物；node_modules 内 .ts 无法被 Node 运行）。
 const forbidden = [
   [/^docs\//, 'docs/ dir'],
   [/^test\//, 'test/ dir'],
@@ -69,10 +70,11 @@ const forbidden = [
   [/\.pyc$/, '.pyc file'],
   [/(^|\/)tsconfig[^/]*\.json$/, 'tsconfig*.json'],
   [/\.tgz$/, '.tgz file'],
+  [/^src\//, 'src/ dir'],
 ]
 for (const f of files) {
   for (const [re, label] of forbidden) if (re.test(f)) fail(`dirty path in tarball (${label}): ${f}`)
-  if (f.startsWith('src/') && !f.startsWith('src/helper/')) fail(`non-helper src file in tarball: ${f}`)
+  if (f.endsWith('.ts') && !f.endsWith('.d.ts')) fail(`TypeScript source file in tarball: ${f}`)
 }
 
 if (pack?.unpackedSize != null && pack.unpackedSize >= MAX_UNPACKED) {

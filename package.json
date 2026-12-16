@@ -1,6 +1,6 @@
 {
   "name": "dsh-hypr-cua",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Native DSH computer-use provider for Hyprland — the official 25-method cua protocol with host-enforced approval, screenshot and input safety",
   "license": "GPL-3.0-only",
   "author": "MistressZ",
@@ -66,8 +66,6 @@
   },
   "files": [
     "lib",
-    "src/helper/**/*.ts",
-    "src/helper/atspi/bridge.py",
     "cordis.patch.yml",
     "locale",
     "icon.svg",
@@ -80,7 +78,7 @@
     "test": "node --test \"test/unit/*.test.ts\" \"test/contract/*.test.ts\"",
     "test:live": "node --test \"test/live/*.test.ts\"",
     "test:atspi": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests/atspi",
-    "build": "tsc -p tsconfig.build.json",
+    "build": "tsc -p tsconfig.build.json && tsc -p tsconfig.helper.json && node scripts/copy-helper-assets.mjs",
     "prepack": "node scripts/prepack.mjs",
     "verify:pack": "node scripts/verify-pack.mjs",
     "prepare": "npm run build"
