@@ -1,0 +1,17 @@
+{
+  "address": "0xabc1230",
+  "mapped": true,
+  "hidden": false,
+  "visible": true,
+  "at": [100, 200],
+  "size": { "w": 1280, "h": 720 },
+  "workspace": { "address": "1", "id": 1, "type": "normal", "name": "1" },
+  "floating": false,
+  "monitor": "eDP-1",
+  "class": "firefox",
+  "title": "Mozilla Firefox",
+  "pid": 4242,
+  "xwayland": false,
+  "fullscreen": 0,
+  "fullscreenClient": 0
+}

@@ -1,0 +1,30 @@
+# dsh-hypr-cua bundle patch（仅 Linux；dsh.bundle.platforms 已门控）
+# 启用 ui-cua 的原因：Linux 上该行被平台表达式默认禁用（web-app cua.patch.yml:4），
+# 不启用则 cuaEnabled 缺位、cua-runtime 组子行全被滤掉、ctx.computerUse 不存在；
+# cuaEnabled 由 ui-cua 的 apply provide（cua/src/index.ts:631）。
+# 本段接线依据 DSH 0.3.0-rc.2 源码核验。
+# 本层在 web-app 的 cua.patch.yml 之后应用（bundles 列表顺序），
+# 因此这里的 ui-cua 覆盖生效（document.ts:164 层序、:29 按 id 替换字段）。
+
+# 1) 在 Linux 上启用官方 profile 配置行 ui-cua。
+#    - disabled: false 替换平台表达式（cua.patch.yml:4）。
+#    - config 整体替换（document.ts:29 非深合并）；ui-cua 其余三字段取
+#      Schema 默认（cua/src/index.ts:614-619）：blockSystemInput=true、
+#      blockPreview=false、blockAnimations=false。
+#    效果：cuaEnabled 被 provide（cua/src/index.ts:631）→ cua-runtime 组
+#    挂载全部子行（runtime-group.ts:13-20,27-31）→ cua-provider-registry
+#    提供 ctx.computerUse（computer-use/src/index.ts:16-21）。
+- id: ui-cua
+  disabled: false
+  config:
+    enabled: true
+
+# 2) 插入我们的 provider 行。最小合法键集 {id, name}
+#    （vendor/loader/src/config/entry.ts:10-23）；name 即要 import 的包名，
+#    从 profile node_modules 解析（link: 符号链接 / npm 安装）。
+#    inject 与模块 export const inject 相同即可（行级注入用于门控，
+#    官方组子行同型：cua.patch.yml:11,14,20）；列表取 cua-macos 模板同款。
+- insert:
+    - id: dsh-hypr-cua
+      name: 'dsh-hypr-cua'
+      inject: [computerUse, tools, systemPrompt, subprocess, agents]

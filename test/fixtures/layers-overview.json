@@ -1,0 +1,30 @@
+{
+  "eDP-1": {
+    "levels": {
+      "0": [
+        {
+          "address": "0xl1",
+          "x": 0,
+          "y": 0,
+          "w": 1536,
+          "h": 864,
+          "alpha": 1,
+          "namespace": "quickshell:wallpaper",
+          "pid": 1320
+        }
+      ],
+      "2": [
+        {
+          "address": "0xl2",
+          "x": 0,
+          "y": 2100,
+          "w": 3840,
+          "h": 60,
+          "alpha": 1,
+          "namespace": "quickshell:bar",
+          "pid": 1320
+        }
+      ]
+    }
+  }
+}

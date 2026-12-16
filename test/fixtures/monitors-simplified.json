@@ -1,0 +1,22 @@
+[
+  {
+    "id": 0,
+    "name": "eDP-1",
+    "description": "",
+    "make": "",
+    "model": "",
+    "serial": "",
+    "width": 3840,
+    "height": 2160,
+    "physicalWidth": 380,
+    "physicalHeight": 210,
+    "refreshRate": 120.043,
+    "x": 0,
+    "y": 0,
+    "activeWorkspace": { "address": "1", "id": 1, "type": "normal", "name": "1" },
+    "specialWorkspace": { "address": "-9", "id": -9, "type": "special", "name": "steam" },
+    "transform": 0,
+    "scale": 2.5,
+    "focused": true
+  }
+]

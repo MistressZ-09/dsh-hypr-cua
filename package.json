@@ -1,0 +1,88 @@
+{
+  "name": "dsh-hypr-cua",
+  "version": "0.1.0",
+  "description": "Native DSH computer-use provider for Hyprland — the official 25-method cua protocol with host-enforced approval, screenshot and input safety",
+  "license": "GPL-3.0-only",
+  "author": "MistressZ",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MistressZ-09/dsh-hypr-cua"
+  },
+  "homepage": "https://github.com/MistressZ-09/dsh-hypr-cua#readme",
+  "bugs": {
+    "url": "https://github.com/MistressZ-09/dsh-hypr-cua/issues"
+  },
+  "type": "module",
+  "main": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "icon": "./icon.svg",
+  "os": [
+    "linux"
+  ],
+  "engines": {
+    "dsh": ">=0.3.0-rc.2 <0.4.0",
+    "node": "^24.22.3 || >=26.13.1"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "dsh-bundle",
+    "computer-use",
+    "cua",
+    "hyprland",
+    "wayland"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml",
+      "platforms": [
+        "linux"
+      ]
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.2.0",
+    "@deepseek-ai/dsh-cua": ">=0.3.0-rc.2 <0.4.0",
+    "@deepseek-ai/schemastery": "~3.20.0"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "~4.2.0",
+    "@deepseek-ai/dsh-cua": "^0.3.0-rc.2",
+    "@deepseek-ai/schemastery": "~3.20.0",
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  },
+  "files": [
+    "lib",
+    "src/helper/**/*.ts",
+    "src/helper/atspi/bridge.py",
+    "cordis.patch.yml",
+    "locale",
+    "icon.svg",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "node --test \"test/unit/*.test.ts\" \"test/contract/*.test.ts\"",
+    "test:live": "node --test \"test/live/*.test.ts\"",
+    "test:atspi": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests/atspi",
+    "build": "tsc -p tsconfig.build.json",
+    "prepack": "node scripts/prepack.mjs",
+    "verify:pack": "node scripts/verify-pack.mjs",
+    "prepare": "npm run build"
+  }
+}

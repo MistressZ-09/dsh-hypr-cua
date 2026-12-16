@@ -1,0 +1,5 @@
+[
+  { "id": 1, "name": "1", "monitor": "eDP-1", "windows": 2 },
+  { "id": 2, "name": "2", "monitor": "eDP-1", "windows": 0 },
+  { "id": -9, "name": "steam", "monitor": "DP-1", "windows": 1 }
+]

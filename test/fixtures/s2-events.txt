@@ -1,0 +1,38 @@
+# S2 event capture (Hyprland 0.57.2, 2026-12-16). Redacted for public sharing:
+# window titles replaced with <title>; event names, payload shapes, addresses,
+# workspace names and layout are kept as captured (no user names / paths / session names).
+# Format: <event>>payload — see docs/runtime-facts.md 「S2 事件清单」.
+activewindow>>kitty,<title>
+activewindowv2>>5614d6b712b0
+workspace>>10
+workspacev2>>10,10
+activelayout>>hl-virtual-keyboard-fcitx5,English (US)
+activelayout>>hl-virtual-keyboard-fcitx5,English (US)
+activewindow>>firefox,<title>
+activewindowv2>>5614d69ab5f0
+workspace>>1
+workspacev2>>1,1
+activelayout>>hl-virtual-keyboard-fcitx5,English (US)
+activelayout>>hl-virtual-keyboard-fcitx5,English (US)
+createworkspace>>special:m0probe
+createworkspacev2>>special:m0probe,special:m0probe
+activespecial>>special:m0probe,eDP-1
+activespecialv2>>special:m0probe,special:m0probe,eDP-1
+activespecial>>,eDP-1
+activespecialv2>>,,eDP-1
+activewindow>>firefox,<title>
+activewindowv2>>5614d69ab5f0
+destroyworkspace>>special:m0probe
+destroyworkspacev2>>special:m0probe,special:m0probe
+windowtitle>>5614d6d55c70
+windowtitlev2>>5614d6d55c70,<title>
+urgent>>5614d6d55c70
+openwindow>>5614d6d55c70,1,zenity,<title>
+activewindow>>zenity,<title>
+activewindowv2>>5614d6d55c70
+closewindow>>5614d6d55c70
+activewindow>>firefox,<title>
+activewindowv2>>5614d69ab5f0
+activelayout>>hl-virtual-keyboard-fcitx5,English (US)
+activelayout>>hl-virtual-keyboard-fcitx5,English (US)
+# listener ended: timed out

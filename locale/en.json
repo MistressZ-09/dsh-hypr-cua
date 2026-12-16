@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Hyprland computer use provider",
+    "description": "Native Hyprland/Wayland computer-use provider for DSH — the official 25-method cua protocol with host-enforced approval, screenshots and input safety."
+  }
+}
