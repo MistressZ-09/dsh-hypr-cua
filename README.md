@@ -1,6 +1,14 @@
 # dsh-hypr-cua
 
-DSH computer-use provider for Hyprland (Linux / Wayland).
+[![npm version](https://img.shields.io/npm/v/dsh-hypr-cua.svg)](https://www.npmjs.com/package/dsh-hypr-cua)
+[![license](https://img.shields.io/npm/l/dsh-hypr-cua.svg)](./LICENSE)
+![platform](https://img.shields.io/badge/platform-Linux%20%C2%B7%20Hyprland-informational)
+![DSH](https://img.shields.io/badge/DSH-0.3.x-informational)
+![Hyprland](https://img.shields.io/badge/Hyprland-0.57.x-informational)
+
+DSH computer-use provider for Hyprland (Linux / Wayland). The native backend uses
+Hyprland's own tooling — `hyprctl`, the wlr-virtual-pointer protocol, `grim`,
+`wl-clipboard` and AT-SPI — with no external Cua Driver, MCP server, or extra daemon.
 
 ## 简介
 
@@ -16,6 +24,16 @@ dsh-hypr-cua 是 DSH（DeepSeek Harness）在 Hyprland 桌面上的 computer use
 
 插件不修改 Hyprland 配置、不安装 Hyprland 插件。
 
+## 截图
+
+![在 DSH 插件详情页中安装并启用 dsh-hypr-cua](https://raw.githubusercontent.com/MistressZ-09/dsh-hypr-cua/mistress/docs/images/installed-in-dsh.png)
+
+*在 DSH 插件详情页中安装并启用 dsh-hypr-cua（v0.1.1）。*
+
+![DSH 会话中的 cua 工具调用轨迹](https://raw.githubusercontent.com/MistressZ-09/dsh-hypr-cua/mistress/docs/images/cua-tool-trace.png)
+
+*DSH 会话中的 `cua` 工具调用：检查电脑访问状态、选择应用窗口并点击。*
+
 ## 功能
 
 - 读取桌面状态：显示器、工作区、窗口列表、焦点窗口、光标位置；窗口、工作区与
@@ -28,6 +46,16 @@ dsh-hypr-cua 是 DSH（DeepSeek Harness）在 Hyprland 桌面上的 computer use
 - 应用管理：列出与查找应用、启动应用（注入无障碍环境变量）、激活窗口。
 - 锁屏保护：会话锁屏时输入类操作被拒绝并返回 SESSION_LOCKED 错误；读取类操作
   不受该限制。
+
+## 与其他 Linux 方案的关系
+
+- DSH 官方内置 CUA 覆盖 macOS 与 Windows；本插件为 Hyprland（Linux / Wayland）提供原生后端。
+- DSH 实验性的 Cua Driver provider 依赖外部 `@trycua/cua-driver` 运行时；本插件不依赖
+  Cua Driver、MCP server 或额外守护进程。
+- 社区插件 `dsh-plugin-cua-driver-linux` 同样面向 Linux，但走 MCP + Cua Driver，且
+  KDE Plasma 前台输入需要 KWin 辅助组件；本插件直接使用 Hyprland 的 `hyprctl`、
+  `wlr-virtual-pointer`、`grim`、`wl-clipboard` 与 AT-SPI，仅支持 Hyprland（不支持
+  其他 Wayland 合成器或 X11）。
 
 ## 环境要求
 
@@ -77,7 +105,7 @@ MODEL_DOES_NOT_SUPPORT_IMAGES 错误。配置 `screenshotTarget` 后，截图按
 
 ## 文档
 
-- [架构与协议契约](docs/architecture.md)
+- [架构与协议契约](https://github.com/MistressZ-09/dsh-hypr-cua/blob/mistress/docs/architecture.md)
 
 ## 许可证
 

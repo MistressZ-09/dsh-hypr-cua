@@ -39,7 +39,10 @@
     "computer-use",
     "cua",
     "hyprland",
-    "wayland"
+    "wayland",
+    "deepseek-harness",
+    "linux",
+    "desktop-automation"
   ],
   "dsh": {
     "bundle": {
