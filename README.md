@@ -22,7 +22,7 @@ dsh-hypr-cua 是 DSH（DeepSeek Harness）在 Hyprland 桌面上的 computer use
 - 本插件依托 DSH 原生 CUA 架构：协议执行、坐标换算、截图结果注入、应用访问审批、会话级
   首次输入确认、输入按住状态的管理与释放均由 DSH 宿主完成；插件只实现 Hyprland 原生后端。
 
-插件不修改 Hyprland 配置、不安装 Hyprland 插件。
+插件不修改 Hyprland 配置、不安装 Hyprland 插件。它原生实现 DSH 的 25 个 `cua` 协议方法，模型侧工具面与 macOS / Windows 官方后端一致。
 
 ## 截图
 
